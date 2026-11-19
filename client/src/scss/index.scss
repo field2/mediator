@@ -116,6 +116,19 @@ a {
 	color: #fff;
 }
 
+.media-card-imdb,
+.expanded-imdb-link,
+.search-result-imdb {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.media-card-imdb,
+.expanded-imdb-link {
+	display: inline-block;
+	margin-top: 0.25rem;
+}
+
 .auto-items {
 	padding: 0 0.5rem;
 	.auto-items-tabs {

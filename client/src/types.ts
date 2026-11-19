@@ -63,6 +63,7 @@ export interface SearchResult {
   poster?: string;
   cover?: string;
   Poster?: string;
+  imdbId?: string;
 }
 
 export interface Recommendation {

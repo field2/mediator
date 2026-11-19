@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
+import { getImdbUrl } from '../utils/imdb';
 import Header from './Header';
 import { useAuth } from '../AuthContext';
 import SearchBar from './SearchBar';
@@ -735,6 +736,32 @@ const Dashboard: React.FC = () => {
 														<div className="card-info row">
 															<div className="auto-item-title">
 																{mi.title} <span>({mi.year})</span>
+																{mi.media_type === 'movie' && (
+																	<a
+																		href={(() => {
+																			let imdbId: string | null = null;
+																			try {
+																				const data = mi.additional_data
+																					? JSON.parse(mi.additional_data)
+																					: null;
+																				imdbId = data?.imdbId || data?.imdbID || null;
+																			} catch {
+																				imdbId = null;
+																			}
+																			return getImdbUrl(
+																				imdbId,
+																				mi.title,
+																				mi.year,
+																				mi.external_id
+																			);
+																		})()}
+																		target="_blank"
+																		rel="noopener noreferrer"
+																		onClick={(e) => e.stopPropagation()}
+																	>
+																		IMDb
+																	</a>
+																)}
 																{!viewingOtherUser && (
 																	<a
 																		className="auto-item-remove"

@@ -5,6 +5,7 @@ import { MediaItem, SearchResult } from '../types';
 import SearchBar from './SearchBar';
 import StarRating from './StarRating';
 import Header from './Header';
+import { getImdbUrl } from '../utils/imdb';
 
 const ListView: React.FC = () => {
 	const { id } = useParams<{ id: string }>();
@@ -105,6 +106,28 @@ const ListView: React.FC = () => {
 						)}
 						<div className="media-card-title">{item.title}</div>
 						{item.year && <div className="media-card-year">{item.year}</div>}
+						{item.media_type === 'movie' && (
+							<a
+								className="media-card-imdb"
+								href={getImdbUrl(
+									(() => {
+										try {
+											const data = item.additional_data ? JSON.parse(item.additional_data) : null;
+											return data?.imdbId || data?.imdbID;
+										} catch {
+											return null;
+										}
+									})(),
+									item.title,
+									item.year,
+									item.external_id
+								)}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								View on IMDb
+							</a>
+						)}
 
 						<div className="media-card-meta">
 							<div className="avg-rating">

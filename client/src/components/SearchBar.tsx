@@ -16,6 +16,7 @@ import IconBooks from '../assets/icon-books.svg';
 import IconAlbums from '../assets/icon-albums.svg';
 import { SearchResult, User } from '../types';
 import { useAuth } from '../AuthContext';
+import { getImdbUrl } from '../utils/imdb';
 
 interface SearchBarProps {
 	onSelect: (item: SearchResult, mediaType: 'movie' | 'book' | 'album') => void;
@@ -274,7 +275,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
 				expandedItem.title,
 				expandedItem.year,
 				expandedItem.Poster || expandedItem.cover,
-				{ _mediatorWatchlist: true }
+				{ _mediatorWatchlist: true, imdbId: expandedItem.imdbId }
 			);
 			await onListChanged?.();
 		} catch {
@@ -371,6 +372,17 @@ const SearchBar: React.FC<SearchBarProps> = ({
 						/>
 						<div className="expanded-info">
 							<div className="expanded-title">{expandedItem.title}</div>
+							{mediaType === 'movie' && (
+								<a
+									className="expanded-imdb-link"
+									href={getImdbUrl(expandedItem.imdbId, expandedItem.title, expandedItem.year)}
+									target="_blank"
+									rel="noopener noreferrer"
+									onClick={(e) => e.stopPropagation()}
+								>
+									View on IMDb
+								</a>
+							)}
 							{(expandedItem.year || expandedItem.author || expandedItem.artist) && (
 								<div className="expanded-sub">
 									{expandedItem.year || expandedItem.author || expandedItem.artist}
@@ -464,6 +476,17 @@ const SearchBar: React.FC<SearchBarProps> = ({
 							<div className="result-body">
 								<div className="result-title">{r.title}</div>
 								<div className="result-sub">{r.year || r.author || r.artist}</div>
+								{mediaType === 'movie' && (
+									<a
+										className="search-result-imdb"
+										href={getImdbUrl(r.imdbId, r.title, r.year)}
+										target="_blank"
+										rel="noopener noreferrer"
+										onClick={(e) => e.stopPropagation()}
+									>
+										IMDb
+									</a>
+								)}
 							</div>
 						</div>
 					))}
