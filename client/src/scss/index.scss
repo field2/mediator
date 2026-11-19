@@ -594,6 +594,7 @@ select {
 .star {
 	font-size: 12px;
 	color: #e4e5e9;
+	opacity: 0.5;
 	cursor: pointer;
 	user-select: none;
 }
@@ -604,6 +605,7 @@ select {
 
 .star.filled {
 	color: #ffc107;
+	opacity: 1;
 }
 
 .search-result-item:hover {
@@ -950,8 +952,8 @@ body {
 
 .search-item-expanded {
 	background: #1a1a1a;
-	border-radius: 0.75rem;
-	overflow: hidden;
+	// border-radius: 0.75rem;
+	// overflow: hidden;
 	display: flex;
 	flex-direction: row;
 	gap: 0;
@@ -989,12 +991,12 @@ body {
 	.expanded-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
+		gap: 1rem;
 		margin-top: 0.5rem;
 	}
 
 	.expanded-btn {
-		font-size: 0.78rem;
+		font-size: 1rem;
 		padding: 0.35rem 0.75rem;
 		border-radius: 2rem;
 		border: none;
@@ -1015,10 +1017,16 @@ body {
 	}
 
 	.expanded-btn-close {
+		aspect-ratio: 1 / 1;
 		background: transparent;
 		font-size: 1rem;
 		padding: 0.3rem 0.6rem;
 		opacity: 0.6;
+		position: absolute;
+		right: -0.25rem;
+		top: -0.25rem;
+		border: 1px solid rgba(255, 255, 255, 0.5);
+		border-radius: 50%;
 
 		&:hover {
 			opacity: 1;
@@ -1845,4 +1853,20 @@ body.home-view .page-container {
 	.padded-content {
 		padding: 0 1rem;
 	}
+}
+
+/* card standards */
+.card-close {
+	position: absolute;
+	right: -10px;
+	top: -10px;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 50%;
+	background: #000;
+	width: 24px;
+	height: 24px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: center center url(../assets/icon-close-white-small.svg) no-repeat;
 }

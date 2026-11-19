@@ -389,11 +389,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
 											Recommend
 										</button>
 									)}
-									<button
-										className="expanded-btn expanded-btn-close"
-										onClick={handleCloseExpanded}
-										aria-label="Close"
-									>
+									<button className="card-close" onClick={handleCloseExpanded} aria-label="Close">
 										✕
 									</button>
 								</div>

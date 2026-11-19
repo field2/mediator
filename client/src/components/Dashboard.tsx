@@ -728,23 +728,10 @@ const Dashboard: React.FC = () => {
 													</div>
 													<div className="auto-item-card-back">
 														<div
-															className="auto-item-card-back-close"
+															className="card-close"
 															onClick={closeFlippedCard}
 															style={{ cursor: 'pointer' }}
-														>
-															<svg
-																width="20"
-																height="20"
-																viewBox="0 0 20 20"
-																fill="none"
-																xmlns="http://www.w3.org/2000/svg"
-															>
-																<path
-																	d="M14.2427 5.75736C14.6332 6.14788 14.6332 6.78104 14.2427 7.17157L11.4142 10L14.2427 12.8284C14.6332 13.2189 14.6332 13.8521 14.2427 14.2426C13.8521 14.6332 13.219 14.6332 12.8284 14.2426L10 11.4142L7.17158 14.2426C6.78106 14.6332 6.1479 14.6332 5.75737 14.2426C5.36685 13.8521 5.36685 13.2189 5.75737 12.8284L8.5858 10L5.75737 7.17157C5.36685 6.78104 5.36685 6.14788 5.75737 5.75736C6.1479 5.36683 6.78106 5.36683 7.17158 5.75736L10 8.58578L12.8284 5.75736C13.219 5.36683 13.8521 5.36683 14.2427 5.75736Z"
-																	fill="white"
-																/>
-															</svg>
-														</div>
+														></div>
 														<div className="card-info row">
 															<div className="auto-item-title">
 																{mi.title} <span>({mi.year})</span>
