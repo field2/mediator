@@ -11,9 +11,6 @@ import {
 } from '../api';
 import IconSearch from '../assets/icon-search.svg';
 import IconClose from '../assets/icon-close.svg';
-import IconMovies from '../assets/icon-movies.svg';
-import IconBooks from '../assets/icon-books.svg';
-import IconAlbums from '../assets/icon-albums.svg';
 import { SearchResult, User } from '../types';
 import { useAuth } from '../AuthContext';
 import { getImdbUrl } from '../utils/imdb';
@@ -21,7 +18,6 @@ import { getImdbUrl } from '../utils/imdb';
 interface SearchBarProps {
 	onSelect: (item: SearchResult, mediaType: 'movie' | 'book' | 'album') => void;
 	mediaType: 'movie' | 'book' | 'album';
-	setSelectedMediaType: (type: 'movie' | 'book' | 'album') => void;
 	selectedMediaType: 'movie' | 'book' | 'album';
 	onMediaSelected?: (item: SearchResult, mediaType: 'movie' | 'book' | 'album') => void;
 	onListChanged?: () => Promise<void> | void;
@@ -39,7 +35,6 @@ const mediaActionLabels: Record<
 const SearchBar: React.FC<SearchBarProps> = ({
 	onSelect,
 	mediaType,
-	setSelectedMediaType,
 	selectedMediaType,
 	onMediaSelected,
 	onListChanged,

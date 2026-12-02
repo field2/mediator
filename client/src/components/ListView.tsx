@@ -172,7 +172,6 @@ const ListView: React.FC = () => {
 						<SearchBar
 							onSelect={handleAddMedia}
 							mediaType={selectedSection}
-							setSelectedMediaType={setSelectedSection}
 							selectedMediaType={selectedSection}
 						/>
 					) : undefined

@@ -109,7 +109,7 @@ const Dashboard: React.FC = () => {
 	const navigate = useNavigate();
 	const { userId } = useParams<{ userId: string }>();
 	const viewingOtherUser = userId && parseInt(userId) !== user?.id;
-	const [selectedMediaType, setSelectedMediaType] = useState<'movie' | 'book' | 'album'>('movie');
+	const [selectedMediaType] = useState<'movie' | 'book' | 'album'>('movie');
 	const [loading, setLoading] = useState(false);
 	const [autoListId, setAutoListId] = useState<number | null>(null);
 	const [autoItems, setAutoItems] = useState<MediaItem[]>([]);
@@ -619,7 +619,6 @@ const Dashboard: React.FC = () => {
 						<SearchBar
 							onSelect={() => {}}
 							mediaType={selectedMediaType}
-							setSelectedMediaType={setSelectedMediaType}
 							selectedMediaType={selectedMediaType}
 							onMediaSelected={handleMediaSelected}
 							onListChanged={refreshSelectedMediaItems}
