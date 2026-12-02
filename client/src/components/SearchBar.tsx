@@ -486,54 +486,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
 
 	return (
 		<>
-			<div className="search-bar" ref={searchBarRef}>
-				<div className="media-tabs">
-					<button
-						onClick={() => {
-							if (debounceTimer.current) {
-								clearTimeout(debounceTimer.current);
-								debounceTimer.current = null;
-							}
-							setQuery('');
-							setResults([]);
-							setShowResults(false);
-							setSelectedMediaType('movie');
-						}}
-						className={` media-tab ${selectedMediaType === 'movie' ? 'active' : ''}`}
-					>
-						<img src={IconMovies} alt="" />
-					</button>
-					<button
-						onClick={() => {
-							if (debounceTimer.current) {
-								clearTimeout(debounceTimer.current);
-								debounceTimer.current = null;
-							}
-							setQuery('');
-							setResults([]);
-							setShowResults(false);
-							setSelectedMediaType('book');
-						}}
-						className={` media-tab ${selectedMediaType === 'book' ? 'active' : ''}`}
-					>
-						<img src={IconBooks} alt="" />
-					</button>
-					<button
-						onClick={() => {
-							if (debounceTimer.current) {
-								clearTimeout(debounceTimer.current);
-								debounceTimer.current = null;
-							}
-							setQuery('');
-							setResults([]);
-							setShowResults(false);
-							setSelectedMediaType('album');
-						}}
-						className={` media-tab ${selectedMediaType === 'album' ? 'active' : ''}`}
-					>
-						<img src={IconAlbums} alt="" />
-					</button>
-				</div>
+			<div className={`search-bar${query.length > 0 ? ' is-active' : ''}`} ref={searchBarRef}>
 				<input
 					className="search-input"
 					type="text"
