@@ -752,47 +752,27 @@ const Dashboard: React.FC = () => {
 														<div className="card-info row">
 															<div className="auto-item-title">
 																{mi.title} <span>({mi.year})</span>
-																{mi.media_type === 'movie' && (
-																	<a
-																		href={(() => {
-																			let imdbId: string | null = null;
-																			try {
-																				const data = mi.additional_data
-																					? JSON.parse(mi.additional_data)
-																					: null;
-																				imdbId = data?.imdbId || data?.imdbID || null;
-																			} catch {
-																				imdbId = null;
-																			}
-																			return getImdbUrl(
-																				imdbId,
-																				mi.title,
-																				mi.year,
-																				mi.external_id
-																			);
-																		})()}
-																		target="_blank"
-																		rel="noopener noreferrer"
-																		onClick={(e) => e.stopPropagation()}
-																	>
-																		IMDb
-																	</a>
-																)}
-																{!viewingOtherUser && (
-																	<a
-																		className="auto-item-remove"
-																		onClick={() => handleRemove(mi.id)}
-																		aria-label="Remove item"
-																	>
-																		Remove
-																	</a>
-																)}
 															</div>
 														</div>
 														<div className="card-info">
 															<div className="card-info-label">Date added</div>
 															<div className="auto-item-date">{formatDate(mi.added_at)}</div>
 														</div>
+														{(() => {
+															const recommendation = getRecommendationBadgeMetadata(mi);
+															if (!recommendation) {
+																return null;
+															}
+
+															return (
+																<div className="card-info">
+																	<div className="card-info-label">Recommended by</div>
+																	<Link to={`/user/${recommendation.fromUserId}`}>
+																		{recommendation.fromUsername}
+																	</Link>
+																</div>
+															);
+														})()}
 														{!isWatchlistItem(mi) && (
 															<div className="card-info">
 																<div className="card-info-label">Rating</div>
@@ -1022,6 +1002,39 @@ const Dashboard: React.FC = () => {
 																</div>
 															</div>
 														)}
+														<div className="card-actions">
+															{mi.media_type === 'movie' && (
+																<a
+																	href={(() => {
+																		let imdbId: string | null = null;
+																		try {
+																			const data = mi.additional_data
+																				? JSON.parse(mi.additional_data)
+																				: null;
+																			imdbId = data?.imdbId || data?.imdbID || null;
+																		} catch {
+																			imdbId = null;
+																		}
+																		return getImdbUrl(imdbId, mi.title, mi.year, mi.external_id);
+																	})()}
+																	target="_blank"
+																	className="imdb_link"
+																	rel="noopener noreferrer"
+																	onClick={(e) => e.stopPropagation()}
+																>
+																	IMDb
+																</a>
+															)}
+															{!viewingOtherUser && (
+																<a
+																	className="auto-item-remove"
+																	onClick={() => handleRemove(mi.id)}
+																	aria-label="Remove item"
+																>
+																	Remove
+																</a>
+															)}
+														</div>
 													</div>
 												</div>{' '}
 												{showBackdropOverlay && (
@@ -1032,45 +1045,45 @@ const Dashboard: React.FC = () => {
 											</React.Fragment>
 										))}
 									</div>
-														) : null;
+								) : null;
 							})()
 						)}
 					</div>
 				</div>
-										{!isAuthenticated && (
-											<div className="intro">
-												<div className="intro-actions">
-													<button onClick={() => navigate('/auth?mode=login')} className="secondary">
-														Log in
-													</button>
-													<button onClick={() => navigate('/auth?mode=register')} className="primary">
-														Create account
-													</button>
-												</div>
-												<div className="intro-blurb">
-													<p>
-														Concept and development by <br />
-														<a href="https://field2.com" target="_blank" rel="noreferrer">
-															Field 2 Design{' '}
-														</a>
-														/{' '}
-														<a href="https://bendunkle.com" target="_blank" rel="noreferrer">
-															Ben Dunkle
-														</a>
-														.
-													</p>
-													<p>
-														{' '}
-														Contribute on <a href="https://github.com/field2/mediator">Github.</a>
-													</p>
-													<p>
-														Copyright 2026 by Ben Dunkle.
-														<br />
-														All Rights Reserved.
-													</p>
-												</div>
-											</div>
-										)}
+				{!isAuthenticated && (
+					<div className="intro">
+						<div className="intro-actions">
+							<button onClick={() => navigate('/auth?mode=login')} className="secondary">
+								Log in
+							</button>
+							<button onClick={() => navigate('/auth?mode=register')} className="primary">
+								Create account
+							</button>
+						</div>
+						<div className="intro-blurb">
+							<p>
+								Concept and development by <br />
+								<a href="https://field2.com" target="_blank" rel="noreferrer">
+									Field 2 Design{' '}
+								</a>
+								/{' '}
+								<a href="https://bendunkle.com" target="_blank" rel="noreferrer">
+									Ben Dunkle
+								</a>
+								.
+							</p>
+							<p>
+								{' '}
+								Contribute on <a href="https://github.com/field2/mediator">Github.</a>
+							</p>
+							<p>
+								Copyright 2026 by Ben Dunkle.
+								<br />
+								All Rights Reserved.
+							</p>
+						</div>
+					</div>
+				)}
 			</div>
 		</div>
 	);

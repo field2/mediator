@@ -239,6 +239,16 @@ a {
   letter-spacing: 0.1em;
   font-size: 10px;
 }
+.auto-items .auto-item-card .auto-item-card-back .card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.auto-items .auto-item-card .auto-item-card-back .card-actions a {
+  float: none;
+}
 .auto-items .auto-item-card .auto-item-card-back .auto-item-notes-btn {
   background: transparent;
   color: #fff;
