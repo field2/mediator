@@ -1,11 +1,15 @@
 import dotenv from 'dotenv';
+import path from 'path';
 
-// Load environment variables FIRST before any other imports
-dotenv.config();
+const envFile =
+  process.env.NODE_ENV === 'production'
+    ? path.resolve(__dirname, '../.env.production')
+    : path.resolve(__dirname, '../.env');
+
+dotenv.config({ path: envFile });
 
 import express from 'express';
 import cors from 'cors';
-import path from 'path';
 import { initializeDatabase } from './db/database';
 import authRoutes from './routes/auth';
 import searchRoutes from './routes/search';
