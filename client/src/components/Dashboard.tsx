@@ -195,6 +195,23 @@ const Dashboard: React.FC = () => {
 	}, [flippedCardId]);
 
 	useEffect(() => {
+		if (flippedCardId === null) return;
+
+		const body = document.body;
+		const root = document.documentElement;
+		const previousBodyOverflow = body.style.overflow;
+		const previousRootOverflow = root.style.overflow;
+
+		body.style.overflow = 'hidden';
+		root.style.overflow = 'hidden';
+
+		return () => {
+			body.style.overflow = previousBodyOverflow;
+			root.style.overflow = previousRootOverflow;
+		};
+	}, [flippedCardId]);
+
+	useEffect(() => {
 		if (flippedCardId !== null || !showBackdropOverlay) {
 			return;
 		}
@@ -334,24 +351,21 @@ const Dashboard: React.FC = () => {
 		// Calculate transform to center the card
 		const card = (event.currentTarget as HTMLElement).closest('.auto-item-card') as HTMLElement;
 		if (card) {
+			card.scrollIntoView({ block: 'center', inline: 'center', behavior: 'auto' });
 			const rect = card.getBoundingClientRect();
-			const root = document.getElementById('root');
-			if (root) {
-				const rootRect = root.getBoundingClientRect();
-				const scale = 4;
+			const scale = 4;
 
-				// Calculate how much to translate to center the scaled card
-				const centerX = rootRect.width / 2;
-				const centerY = rootRect.height * 0.45;
-				const cardCenterX = rect.left - rootRect.left + rect.width / 2;
-				const cardCenterY = rect.top - rootRect.top + rect.height / 2;
+			// Calculate how much to translate to center the scaled card
+			const centerX = window.innerWidth / 2;
+			const centerY = window.innerHeight * 0.45;
+			const cardCenterX = rect.left + rect.width / 2;
+			const cardCenterY = rect.top + rect.height / 2;
 
-				// Translate values need to account for the scale
-				const translateX = (centerX - cardCenterX) / scale;
-				const translateY = (centerY - cardCenterY) / scale;
+			// Translate values need to account for the scale
+			const translateX = (centerX - cardCenterX) / scale;
+			const translateY = (centerY - cardCenterY) / scale;
 
-				setCardTransform({ x: translateX, y: translateY });
-			}
+			setCardTransform({ x: translateX, y: translateY });
 		}
 		setFlippedCardId(mediaId);
 	};
