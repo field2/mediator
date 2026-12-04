@@ -758,11 +758,12 @@ const Dashboard: React.FC = () => {
 														})()}
 													</div>
 													<div className="auto-item-card-back">
-														<div
+														<button
+															type="button"
 															className="card-close"
 															onClick={closeFlippedCard}
-															style={{ cursor: 'pointer' }}
-														></div>
+															aria-label="Close"
+														/>
 														<div className="card-info row">
 															<div className="auto-item-title">
 																{mi.title} <span>({mi.year})</span>

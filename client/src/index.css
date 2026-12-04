@@ -479,19 +479,6 @@ a {
   cursor: pointer;
   flex-shrink: 0;
 }
-.auto-items .auto-item-card .auto-item-card-back .auto-item-card-back-close {
-  position: absolute;
-  right: -10px;
-  top: -10px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: #000;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
 .auto-items .auto-item-card .auto-item-card-back .auto-item-watched-with-btn svg,
 .auto-items .auto-item-card .auto-item-card-back .auto-item-remove svg {
   flex-shrink: 0;
@@ -1017,6 +1004,7 @@ body {
 }
 
 .search-item-expanded {
+  position: relative;
   background: #1a1a1a;
   display: flex;
   flex-direction: row;
@@ -1070,22 +1058,6 @@ body {
 .search-item-expanded .expanded-btn:disabled {
   opacity: 0.5;
   cursor: default;
-}
-.search-item-expanded .expanded-btn-close {
-  aspect-ratio: 1/1;
-  background: transparent;
-  font-size: 1rem;
-  padding: 0.3rem 0.6rem;
-  opacity: 0.6;
-  position: absolute;
-  right: -0.25rem;
-  top: -0.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-}
-.search-item-expanded .expanded-btn-close:hover {
-  opacity: 1;
-  background: rgba(255, 255, 255, 0.1);
 }
 .search-item-expanded .expanded-recommend {
   display: flex;
@@ -1828,14 +1800,6 @@ nav a.has-pending::before {
     width: 20px;
     height: 20px;
   }
-  .auto-items .auto-item-card.flipped .auto-item-card-back-close {
-    transform: none;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
 }
 .view-body h1,
 .view-body h2,
@@ -1924,8 +1888,11 @@ body.home-view .page-container .padded-content {
   top: 0;
   width: 24px;
   height: 24px;
+  padding: 0;
+  border: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
   background: center center url(../assets/icon-close-white-small.svg) no-repeat;
 }
