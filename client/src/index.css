@@ -1245,14 +1245,13 @@ input.search-input {
 }
 
 .directory-list {
-  width: 100%;
   padding: 0 0.5rem;
   align-self: center;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   justify-items: stretch;
   align-items: stretch;
-  gap: 1rem;
+  gap: 0.25rem;
 }
 
 .directory-item {
@@ -1604,13 +1603,20 @@ nav a.has-pending::before {
 }
 
 .colorkeys {
-  align-self: flex-start;
-  padding-left: 0.5rem;
+  position: absolute;
+  bottom: 0;
+  background-color: #000;
+  z-index: 100;
+  padding: 0.5rem;
   display: flex;
+  width: 100%;
+  justify-content: space-evenly;
   gap: 1rem;
 }
 .colorkeys .colorkey {
   display: flex;
+  align-items: center;
+  font-size: 0.75rem;
   gap: 0.25rem;
 }
 .colorkeys .colorkey .colorswatch {
@@ -1734,6 +1740,11 @@ nav a.has-pending::before {
   font-size: 0.8rem;
   position: relative;
   font-variation-settings: "wdth" 150, "wght" 800;
+}
+
+.page-container {
+  min-height: 100vh;
+  position: relative;
 }
 
 @media (min-width: 600px) {

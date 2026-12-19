@@ -146,20 +146,6 @@ const Directory: React.FC = () => {
 		<div className="page-container">
 			<Header title="Directory" />
 			<div className="view-body">
-				<div className="colorkeys">
-					<div className="colorkey">
-						<div className="colorswatch white"></div>
-						<span>Not friend yet</span>
-					</div>
-					<div className="colorkey">
-						<div className="colorswatch orange"></div>
-						<span>Request Pending</span>
-					</div>
-					<div className="colorkey">
-						<div className="colorswatch green"></div>
-						<span>Friend</span>
-					</div>
-				</div>
 				<div className="directory-controls">
 					<label htmlFor="directory-sort-select">Sort by:</label>
 					<select
@@ -226,6 +212,7 @@ const Directory: React.FC = () => {
 						</div>
 					))}
 				</div>
+
 				{confirmOpen && (
 					<div className="modal" role="dialog" aria-modal="true">
 						<div className="modal-content">
@@ -266,6 +253,20 @@ const Directory: React.FC = () => {
 						</div>
 					</div>
 				)}
+			</div>
+			<div className="colorkeys">
+				<div className="colorkey">
+					<div className="colorswatch white"></div>
+					<span>Not friend yet</span>
+				</div>
+				<div className="colorkey">
+					<div className="colorswatch orange"></div>
+					<span>Request Pending</span>
+				</div>
+				<div className="colorkey">
+					<div className="colorswatch green"></div>
+					<span>Friend</span>
+				</div>
 			</div>
 		</div>
 	);
