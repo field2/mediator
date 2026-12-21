@@ -203,6 +203,37 @@ router.post('/change-password', authenticate, async (req: AuthRequest, res) => {
   }
 });
 
+// Change email for the authenticated account
+router.post('/change-email', authenticate, async (req: AuthRequest, res) => {
+  try {
+    const normalizedEmail = normalizeEmail(req.body.email || '');
+
+    if (!normalizedEmail) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+
+    if (!isValidEmail(normalizedEmail)) {
+      return res.status(400).json({ error: 'Please enter a valid email address', field: 'email' });
+    }
+
+    const existingUser = await UserModel.findByEmail(normalizedEmail);
+    if (existingUser && existingUser.id !== req.userId) {
+      return res.status(400).json({ error: 'Email already exists', field: 'email' });
+    }
+
+    const user = await UserModel.findById(req.userId as number);
+    if (!user) {
+      return res.status(401).json({ error: 'User not found' });
+    }
+
+    UserModel.updateEmail(user.id, normalizedEmail);
+    res.json({ message: 'Email changed successfully', email: normalizedEmail });
+  } catch (error) {
+    console.error('Change email error:', error);
+    res.status(500).json({ error: 'Failed to change email' });
+  }
+});
+
 // Forgot password
 router.post('/forgot-password', async (req, res) => {
   try {

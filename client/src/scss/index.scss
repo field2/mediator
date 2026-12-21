@@ -773,13 +773,15 @@ button.deny {
 	margin-bottom: 1.5rem;
 }
 
-.change-password-button {
+.change-password-button,
+.change-email-button {
 	@include button();
 	color: #000;
 	margin-right: 0.5rem;
 }
 
-.change-password-form {
+.change-password-form,
+.change-email-form {
 	max-width: 360px;
 	margin: 1rem 0 1.5rem;
 	display: grid;
@@ -794,21 +796,26 @@ button.deny {
 		font-size: 0.9rem;
 	}
 
-	input[type='password'] {
+	input[type='password'],
+	input[type='email'] {
 		width: 100%;
 		box-sizing: border-box;
 	}
 
 	.account-password-error,
-	.account-password-success {
+	.account-password-success,
+	.account-email-error,
+	.account-email-success {
 		font-size: 0.9rem;
 	}
 
-	.account-password-error {
+	.account-password-error,
+	.account-email-error {
 		color: #ffb4b4;
 	}
 
-	.account-password-success {
+	.account-password-success,
+	.account-email-success {
 		color: #a8ddb8;
 	}
 }

@@ -116,6 +116,11 @@ export const UserModel = {
   updatePassword: (userId: number, passwordHash: string) => {
     const stmt = db.prepare('UPDATE users SET password_hash = ?, reset_token = NULL, reset_token_expires = NULL WHERE id = ?');
     stmt.run(passwordHash, userId);
+  },
+
+  updateEmail: (userId: number, email: string) => {
+    const stmt = db.prepare('UPDATE users SET email = ? WHERE id = ?');
+    stmt.run(email, userId);
   }
 };
 

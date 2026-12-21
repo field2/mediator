@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { changePassword, getUserStats } from '../api';
+import { changeEmail, changePassword, getUserStats } from '../api';
+import { isValidEmail, normalizeEmail } from '../utils/emailValidation';
 import Header from './Header';
 
 const Account: React.FC = () => {
-	const { user, isAuthenticated, logout } = useAuth();
+	const { user, isAuthenticated, logout, updateEmail } = useAuth();
 	console.log('Account view:', { user, isAuthenticated });
 	const navigate = useNavigate();
 	const [stats, setStats] = useState<{
@@ -21,6 +22,11 @@ const Account: React.FC = () => {
 	const [passwordError, setPasswordError] = useState('');
 	const [passwordSuccess, setPasswordSuccess] = useState('');
 	const [changingPassword, setChangingPassword] = useState(false);
+	const [showEmailForm, setShowEmailForm] = useState(false);
+	const [newEmail, setNewEmail] = useState('');
+	const [emailError, setEmailError] = useState('');
+	const [emailSuccess, setEmailSuccess] = useState('');
+	const [changingEmail, setChangingEmail] = useState(false);
 
 	useEffect(() => {
 		if (user) {
@@ -53,6 +59,30 @@ const Account: React.FC = () => {
 			setPasswordError(error.response?.data?.error || 'Failed to change password');
 		} finally {
 			setChangingPassword(false);
+		}
+	};
+
+	const handleEmailChange = async (event: React.FormEvent) => {
+		event.preventDefault();
+		setEmailError('');
+		setEmailSuccess('');
+
+		const normalizedEmail = normalizeEmail(newEmail);
+		if (!isValidEmail(normalizedEmail)) {
+			setEmailError('Please enter a valid email address');
+			return;
+		}
+
+		setChangingEmail(true);
+		try {
+			const result = await changeEmail(normalizedEmail);
+			updateEmail(result.email);
+			setNewEmail('');
+			setEmailSuccess('Email changed successfully');
+		} catch (error: any) {
+			setEmailError(error.response?.data?.error || 'Failed to change email');
+		} finally {
+			setChangingEmail(false);
 		}
 	};
 
@@ -126,6 +156,38 @@ const Account: React.FC = () => {
 						{passwordSuccess && <div className="account-password-success">{passwordSuccess}</div>}
 						<button type="submit" className="submit button" disabled={changingPassword}>
 							{changingPassword ? 'Changing...' : 'Save Password'}
+						</button>
+					</form>
+				)}
+				<button
+					type="button"
+					className="change-email-button"
+					onClick={() => {
+						setShowEmailForm((current) => !current);
+						setNewEmail(user.email);
+						setEmailError('');
+						setEmailSuccess('');
+					}}
+				>
+					{showEmailForm ? 'Cancel' : 'Change Email'}
+				</button>
+				{showEmailForm && (
+					<form className="change-email-form" onSubmit={handleEmailChange}>
+						<div>
+							<label htmlFor="new-email">Email</label>
+							<input
+								id="new-email"
+								type="email"
+								value={newEmail}
+								onChange={(event) => setNewEmail(event.target.value)}
+								autoComplete="email"
+								required
+							/>
+						</div>
+						{emailError && <div className="account-email-error">{emailError}</div>}
+						{emailSuccess && <div className="account-email-success">{emailSuccess}</div>}
+						<button type="submit" className="submit button" disabled={changingEmail}>
+							{changingEmail ? 'Changing...' : 'Save Email'}
 						</button>
 					</form>
 				)}

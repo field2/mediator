@@ -5,6 +5,7 @@ import { getCurrentUser } from './api';
 interface AuthContextType {
 	user: User | null;
 	login: (user: User, persist?: 'local' | 'session') => Promise<void>;
+	updateEmail: (email: string) => void;
 	logout: () => void;
 	isAuthenticated: boolean;
 	isLoading: boolean;
@@ -103,8 +104,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 		setUser(null);
 	};
 
+	const updateEmail = (email: string) => {
+		setUser((current) => current ? { ...current, email } : current);
+		for (const storage of [localStorage, sessionStorage]) {
+			if (storage.getItem('email')) {
+				storage.setItem('email', email);
+			}
+		}
+	};
+
 	return (
-		<AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user, isLoading }}>
+		<AuthContext.Provider value={{ user, login, updateEmail, logout, isAuthenticated: !!user, isLoading }}>
 			{children}
 		</AuthContext.Provider>
 	);

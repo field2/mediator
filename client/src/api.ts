@@ -84,6 +84,11 @@ export const changePassword = async (currentPassword: string, newPassword: strin
   await api.post('/auth/change-password', { currentPassword, newPassword });
 };
 
+export const changeEmail = async (email: string): Promise<{ message: string; email: string }> => {
+  const response = await api.post('/auth/change-email', { email });
+  return response.data;
+};
+
 // Search
 export const searchMovies = async (
   query: string,
