@@ -799,7 +799,8 @@ button.deny {
   margin-bottom: 1.5rem;
 }
 
-.change-password-button {
+.change-password-button,
+.change-email-button {
   font-family: "Roboto Flex", sans-serif;
   font-size: 14px;
   display: flex;
@@ -814,45 +815,66 @@ button.deny {
   box-shadow: 0 5px rgba(255, 255, 255, 0.5);
   transition: all 0.25s ease;
 }
-.change-password-button:hover {
+.change-password-button:hover,
+.change-email-button:hover {
   opacity: 0.65;
   box-shadow: 0 3px rgba(255, 255, 255, 0.3);
   transform: translateY(2px);
 }
-.change-password-button img {
+.change-password-button img,
+.change-email-button img {
   width: 20px;
   height: 20px;
 }
-.change-password-button {
+.change-password-button,
+.change-email-button {
   color: #000;
   margin-right: 0.5rem;
 }
 
-.change-password-form {
+.change-password-form,
+.change-email-form {
   max-width: 360px;
   margin: 1rem 0 1.5rem;
   display: grid;
   gap: 0.75rem;
 }
-.change-password-form div {
+.change-password-form div,
+.change-email-form div {
   display: grid;
   gap: 0.35rem;
 }
-.change-password-form label {
+.change-password-form label,
+.change-email-form label {
   font-size: 0.9rem;
 }
-.change-password-form input[type=password] {
+.change-password-form input[type=password],
+.change-password-form input[type=email],
+.change-email-form input[type=password],
+.change-email-form input[type=email] {
   width: 100%;
   box-sizing: border-box;
 }
 .change-password-form .account-password-error,
-.change-password-form .account-password-success {
+.change-password-form .account-password-success,
+.change-password-form .account-email-error,
+.change-password-form .account-email-success,
+.change-email-form .account-password-error,
+.change-email-form .account-password-success,
+.change-email-form .account-email-error,
+.change-email-form .account-email-success {
   font-size: 0.9rem;
 }
-.change-password-form .account-password-error {
+.change-password-form .account-password-error,
+.change-password-form .account-email-error,
+.change-email-form .account-password-error,
+.change-email-form .account-email-error {
   color: #ffb4b4;
 }
-.change-password-form .account-password-success {
+.change-password-form .account-password-success,
+.change-password-form .account-email-success,
+.change-email-form .account-password-success,
+.change-email-form .account-email-success {
   color: #a8ddb8;
 }
 
