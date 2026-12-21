@@ -99,13 +99,6 @@ const AnimatedRoutes: React.FC = () => {
 		}
 
 		const newDirection: Direction = isBack ? 'back' : 'forward';
-		console.log('[AnimatedRoutes] location change', {
-			pathname: location.pathname,
-			navType,
-			isBack,
-			newDirection,
-			stack: historyStackRef.current.slice(),
-		});
 
 		// keep previous location mounted so it can animate out
 		setPrevLocation(lastLocationRef.current);

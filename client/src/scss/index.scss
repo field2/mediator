@@ -773,6 +773,46 @@ button.deny {
 	margin-bottom: 1.5rem;
 }
 
+.change-password-button {
+	@include button();
+	color: #000;
+	margin-right: 0.5rem;
+}
+
+.change-password-form {
+	max-width: 360px;
+	margin: 1rem 0 1.5rem;
+	display: grid;
+	gap: 0.75rem;
+
+	div {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	label {
+		font-size: 0.9rem;
+	}
+
+	input[type='password'] {
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	.account-password-error,
+	.account-password-success {
+		font-size: 0.9rem;
+	}
+
+	.account-password-error {
+		color: #ffb4b4;
+	}
+
+	.account-password-success {
+		color: #a8ddb8;
+	}
+}
+
 a {
 	cursor: pointer;
 	text-decoration: underline;

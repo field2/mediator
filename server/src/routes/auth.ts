@@ -169,6 +169,40 @@ router.get('/me/stats', authenticate, (req: AuthRequest, res) => {
   }
 });
 
+// Change password for the authenticated account
+router.post('/change-password', authenticate, async (req: AuthRequest, res) => {
+  try {
+    const currentPassword = req.body.currentPassword || req.body.oldPassword;
+    const newPassword = req.body.newPassword || req.body.password;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'Current password and new password are required' });
+    }
+
+    if (newPassword.length < 8) {
+      return res.status(400).json({ error: 'New password must be at least 8 characters' });
+    }
+
+    const user = await UserModel.findById(req.userId as number);
+    if (!user) {
+      return res.status(401).json({ error: 'User not found' });
+    }
+
+    const isValid = await bcrypt.compare(currentPassword, user.password_hash);
+    if (!isValid) {
+      return res.status(401).json({ error: 'Current password is incorrect' });
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 10);
+    UserModel.updatePassword(user.id, passwordHash);
+
+    res.json({ message: 'Password changed successfully' });
+  } catch (error) {
+    console.error('Change password error:', error);
+    res.status(500).json({ error: 'Failed to change password' });
+  }
+});
+
 // Forgot password
 router.post('/forgot-password', async (req, res) => {
   try {

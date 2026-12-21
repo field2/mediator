@@ -80,6 +80,10 @@ export const resetPassword = async (token: string, password: string): Promise<vo
   await api.post('/auth/reset-password', { token, password });
 };
 
+export const changePassword = async (currentPassword: string, newPassword: string): Promise<void> => {
+  await api.post('/auth/change-password', { currentPassword, newPassword });
+};
+
 // Search
 export const searchMovies = async (
   query: string,
