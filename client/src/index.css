@@ -66,6 +66,12 @@ body {
   background-color: #000;
 }
 
+@media (min-width: 800px) {
+  body {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
 #root {
   min-height: 100vh;
   position: relative;
@@ -886,7 +892,24 @@ a {
 }
 
 input[type=checkbox] {
-  background-color: #fff;
+  appearance: none;
+  background-color: #818181;
+  position: relative;
+}
+input[type=checkbox]:checked {
+  background-color: #000000;
+}
+input[type=checkbox]:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background-color: #ffffff;
+  transform: translate(-50%, -50%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 8.5L6.5 12L13 4' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 8.5L6.5 12L13 4' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
 }
 
 .view-header {
@@ -1969,6 +1992,15 @@ body.home-view .page-container {
 }
 body.home-view .page-container .padded-content {
   padding: 0 1rem;
+}
+
+html:has(.auto-item-overlay-layer),
+html:has(.auto-item-card.flipped),
+body:has(.auto-item-overlay-layer),
+body:has(.auto-item-card.flipped),
+body:has(.auto-item-overlay-layer) .page-container,
+body:has(.auto-item-card.flipped) .page-container {
+  overflow: hidden;
 }
 
 /* card standards */
